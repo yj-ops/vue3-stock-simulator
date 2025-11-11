@@ -1,0 +1,82 @@
+{
+  "bsonType": "object",
+  "required": ["user_id"],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "用户ID",
+      "foreignKey": "uni-id-users._id"
+    },
+    "available_funds": {
+      "bsonType": "string",
+      "description": "可用资金",
+      "defaultValue": "10000.00"
+    },
+    "total_assets": {
+      "bsonType": "string",
+      "description": "总资产",
+      "defaultValue": "10000.00"
+    },
+    "total_profit": {
+      "bsonType": "string",
+      "description": "总盈亏",
+      "defaultValue": "0.00"
+    },
+    "is_vip": {
+      "bsonType": "bool",
+      "description": "是否为VIP用户",
+      "defaultValue": false
+    },
+    "theme": {
+      "bsonType": "string",
+      "description": "主题设置",
+      "enum": ["light", "dark", "system"],
+      "defaultValue": "system"
+    },
+    "auto_refresh": {
+      "bsonType": "bool",
+      "description": "自动刷新",
+      "defaultValue": true
+    },
+    "refresh_interval": {
+      "bsonType": "int",
+      "description": "刷新间隔(秒)",
+      "minimum": 3,
+      "maximum": 60,
+      "defaultValue": 5
+    },
+    "notification_settings": {
+      "bsonType": "object",
+      "description": "通知设置",
+      "properties": {
+        "price_alert": {
+          "bsonType": "bool",
+          "description": "价格提醒",
+          "defaultValue": true
+        },
+        "news_alert": {
+          "bsonType": "bool",
+          "description": "新闻提醒",
+          "defaultValue": true
+        }
+      }
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间"
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "description": "更新时间"
+    }
+  }
+} 

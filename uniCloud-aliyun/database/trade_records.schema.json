@@ -1,0 +1,80 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "stock_code"],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "用户ID",
+      "foreignKey": "uni-id-users._id"
+    },
+    "stock_code": {
+      "bsonType": "string",
+      "description": "股票代码"
+    },
+    "stock_name": {
+      "bsonType": "string",
+      "description": "股票名称"
+    },
+    "type": {
+      "bsonType": "string",
+      "description": "交易类型",
+      "enum": ["buy", "sell"]
+    },
+    "price": {
+      "bsonType": "number",
+      "description": "交易价格"
+    },
+    "quantity": {
+      "bsonType": "int",
+      "description": "交易数量"
+    },
+    "amount": {
+      "bsonType": "number",
+      "description": "交易总额"
+    },
+    "status": {
+      "bsonType": "string",
+      "description": "交易状态",
+      "enum": ["pending", "completed", "canceled", "failed", "holding"],
+      "defaultValue": "completed"
+    },
+    "volume": {
+      "bsonType": "int",
+      "description": "持仓数量（仅持仓记录使用）"
+    },
+    "cost_price": {
+      "bsonType": "number",
+      "description": "持仓成本价（仅持仓记录使用）"
+    },
+    "current_price": {
+      "bsonType": "number",
+      "description": "当前价格（仅持仓记录使用）"
+    },
+    "profit": {
+      "bsonType": "number",
+      "description": "盈亏百分比（仅持仓记录使用）"
+    },
+    "notes": {
+      "bsonType": "string",
+      "description": "交易备注",
+      "maxLength": 200
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间"
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "description": "更新时间"
+    }
+  }
+} 

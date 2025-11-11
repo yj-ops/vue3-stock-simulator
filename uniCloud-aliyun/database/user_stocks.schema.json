@@ -1,0 +1,71 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "stock_code", "stock_name"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "用户ID，关联uni-id-users表",
+      "foreignKey": "uni-id-users._id"
+    },
+    "stock_code": {
+      "bsonType": "string",
+      "description": "股票代码，例如：sh600519"
+    },
+    "stock_name": {
+      "bsonType": "string",
+      "description": "股票名称，例如：贵州茅台"
+    },
+    "volume": {
+      "bsonType": "int",
+      "description": "持仓数量，单位：股",
+      "defaultValue": 0
+    },
+    "cost_price": {
+      "bsonType": "number",
+      "description": "持仓成本价，单位：元",
+      "defaultValue": 0
+    },
+    "current_price": {
+      "bsonType": "number",
+      "description": "当前价格，单位：元",
+      "defaultValue": 0
+    },
+    "profit": {
+      "bsonType": "string",
+      "description": "盈亏比例，单位：%",
+      "defaultValue": "0.00"
+    },
+    "is_favorite": {
+      "bsonType": "bool",
+      "description": "是否为自选股，true表示自选股，false表示持仓",
+      "defaultValue": false
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间"
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "description": "更新时间"
+    },
+    "notes": {
+      "bsonType": "string",
+      "description": "备注信息",
+      "maxLength": 200
+    },
+    "sort": {
+      "bsonType": "int",
+      "description": "排序权重",
+      "defaultValue": 0
+    }
+  }
+} 
